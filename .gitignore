@@ -1,0 +1,12 @@
+.venv/
+.uv-cache/
+.runtime/
+.test-data/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.rl
+*.rl.lock
+!examples/power-bank/case.rl

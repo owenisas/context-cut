@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Context Cut exhaustive planner operation result",
+  "type": "object", "additionalProperties": false,
+  "required": ["status", "data"],
+  "properties": {
+    "status": {"enum": ["FEASIBLE", "INFEASIBLE", "REVIEW_REQUIRED", "INTERRUPTED"]},
+    "data": {
+      "type": "object", "additionalProperties": false,
+      "required": ["planner_version", "snapshot_digest", "request", "request_digest", "source_id", "search", "proposals", "infeasibility_reason"],
+      "properties": {
+        "planner_version": {"const": "context-cut.planner/v1"},
+        "snapshot_digest": {"$ref": "#/$defs/digest"},
+        "request": {"$ref": "#/$defs/request"},
+        "request_digest": {"$ref": "#/$defs/digest"},
+        "source_id": {"$ref": "#/$defs/id"},
+        "search": {"$ref": "#/$defs/search"},
+        "proposals": {"type": "array", "maxItems": 3, "uniqueItems": true, "items": {"$ref": "#/$defs/proposal"}},
+        "infeasibility_reason": {"enum": [null, "BUDGET_TOO_SMALL", "NO_CONTEXT_VALID_SELECTION"]},
+        "pending_review": {
+          "type": "object", "additionalProperties": false,
+          "required": ["snapshot", "span_ids", "occurrence_ids"],
+          "properties": {
+            "snapshot": {"type": "boolean"},
+            "span_ids": {"$ref": "#/$defs/ids"},
+            "occurrence_ids": {"type": "array", "maxItems": 24, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "FEASIBLE"}}},
+      "then": {"properties": {"data": {"properties": {
+        "search": {"properties": {"complete": {"const": true}, "feasible_count": {"minimum": 1}, "context_valid_count": {"minimum": 1}, "minimum_context_valid_duration_ms": {"type": "integer"}}},
+        "proposals": {"minItems": 1}, "infeasibility_reason": {"const": null}
+      }}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "INFEASIBLE"}}},
+      "then": {"properties": {"data": {"properties": {
+        "search": {"properties": {"complete": {"const": true}, "feasible_count": {"const": 0}}},
+        "proposals": {"maxItems": 0}, "infeasibility_reason": {"enum": ["BUDGET_TOO_SMALL", "NO_CONTEXT_VALID_SELECTION"]}
+      }}}}
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["REVIEW_REQUIRED", "INTERRUPTED"]}}},
+      "then": {"properties": {"data": {"properties": {
+        "search": {"properties": {"complete": {"const": false}}},
+        "proposals": {"maxItems": 0}, "infeasibility_reason": {"const": null}
+      }}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "REVIEW_REQUIRED"}}},
+      "then": {"properties": {"data": {"required": ["pending_review"], "properties": {
+        "search": {"properties": {"focal_candidates_evaluated": {"const": 0}, "context_valid_count": {"const": 0}, "feasible_count": {"const": 0}}}
+      }}}}
+    },
+    {
+      "if": {"properties": {"data": {"properties": {"infeasibility_reason": {"const": "NO_CONTEXT_VALID_SELECTION"}}}}},
+      "then": {"properties": {"data": {"properties": {"search": {"properties": {"context_valid_count": {"const": 0}, "minimum_context_valid_duration_ms": {"const": null}}}}}}}
+    },
+    {
+      "if": {"properties": {"data": {"properties": {"infeasibility_reason": {"const": "BUDGET_TOO_SMALL"}}}}},
+      "then": {"properties": {"data": {"properties": {"search": {"properties": {"context_valid_count": {"minimum": 1}, "minimum_context_valid_duration_ms": {"type": "integer", "minimum": 1}}}}}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$", "maxLength": 48, "not": {"pattern": "[^a-z0-9_]"}},
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "maxLength": 71},
+    "ids": {"type": "array", "maxItems": 12, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "nonemptyIds": {"type": "array", "minItems": 1, "maxItems": 12, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "request": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "snapshot_digest", "original_span_ids", "focal_occurrence_id", "budget_ms"],
+      "properties": {
+        "schema_version": {"const": "context-cut.request/v1"},
+        "snapshot_digest": {"$ref": "#/$defs/digest"},
+        "original_span_ids": {"$ref": "#/$defs/nonemptyIds"},
+        "focal_occurrence_id": {"$ref": "#/$defs/id"},
+        "budget_ms": {"type": "integer", "minimum": 1, "maximum": 600000}
+      }
+    },
+    "search": {
+      "type": "object", "additionalProperties": false,
+      "required": ["universe_subsets", "focal_candidates_evaluated", "complete", "context_valid_count", "feasible_count"],
+      "properties": {
+        "universe_subsets": {"enum": [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096]},
+        "focal_candidates_evaluated": {"type": "integer", "minimum": 0, "maximum": 2048},
+        "complete": {"type": "boolean"},
+        "context_valid_count": {"type": "integer", "minimum": 0, "maximum": 2048},
+        "feasible_count": {"type": "integer", "minimum": 0, "maximum": 2048},
+        "minimum_context_valid_duration_ms": {"type": ["integer", "null"], "minimum": 1, "maximum": 600000}
+      },
+      "if": {"properties": {"complete": {"const": true}}},
+      "then": {"required": ["minimum_context_valid_duration_ms"]},
+      "else": {"not": {"required": ["minimum_context_valid_duration_ms"]}}
+    },
+    "proposal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "planner_version", "request", "request_digest", "source_id", "selected_span_ids", "spans", "assembled_text", "duration_ms", "score", "added_span_ids", "removed_span_ids", "witnesses", "plan_id"],
+      "properties": {
+        "schema_version": {"const": "context-cut.plan/v1"},
+        "planner_version": {"const": "context-cut.planner/v1"},
+        "request": {"$ref": "#/$defs/request"},
+        "request_digest": {"$ref": "#/$defs/digest"},
+        "source_id": {"$ref": "#/$defs/id"},
+        "selected_span_ids": {"$ref": "#/$defs/nonemptyIds"},
+        "spans": {
+          "type": "array", "minItems": 1, "maxItems": 12,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["span_id", "source_in_ms", "source_out_ms", "text"],
+            "properties": {
+              "span_id": {"$ref": "#/$defs/id"},
+              "source_in_ms": {"type": "integer", "minimum": 0, "maximum": 600000},
+              "source_out_ms": {"type": "integer", "minimum": 1, "maximum": 600000},
+              "text": {"type": "string", "minLength": 1, "maxLength": 4096}
+            }
+          }
+        },
+        "assembled_text": {"type": "string", "minLength": 1, "maxLength": 32779},
+        "duration_ms": {"type": "integer", "minimum": 1, "maximum": 600000},
+        "score": {
+          "type": "object", "additionalProperties": false,
+          "required": ["changed_count", "added_count", "duration_ms", "source_indices"],
+          "properties": {
+            "changed_count": {"type": "integer", "minimum": 0, "maximum": 12},
+            "added_count": {"type": "integer", "minimum": 0, "maximum": 12},
+            "duration_ms": {"type": "integer", "minimum": 1, "maximum": 600000},
+            "source_indices": {"type": "array", "minItems": 1, "maxItems": 12, "uniqueItems": true, "items": {"type": "integer", "minimum": 0, "maximum": 11}}
+          }
+        },
+        "added_span_ids": {"$ref": "#/$defs/ids"},
+        "removed_span_ids": {"$ref": "#/$defs/ids"},
+        "witnesses": {
+          "type": "array", "minItems": 1, "maxItems": 24,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["occurrence_id", "bundle_id", "obligation_ids"],
+            "properties": {
+              "occurrence_id": {"$ref": "#/$defs/id"},
+              "bundle_id": {"$ref": "#/$defs/id"},
+              "obligation_ids": {"type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+            }
+          }
+        },
+        "plan_id": {"$ref": "#/$defs/digest"}
+      }
+    }
+  }
+}

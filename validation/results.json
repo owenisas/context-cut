@@ -1,0 +1,33 @@
+{
+  "schema_version": "context-cut.validation/v1",
+  "date": "2026-11-12",
+  "project_version": "0.1.0",
+  "runtime": {"python": "3.15.2", "platform": "arm64 macOS 27.2", "relate-db": "1.0.0", "jsonschema": "4.26.0"},
+  "historical_application_tests": [
+    {"installation": "editable", "passed": 83, "failed": 0},
+    {"installation": "clean wheel", "passed": 83, "failed": 0}
+  ],
+  "fresh_sample": {"demo": "DEMO_COMPLETED", "semantic_inspection": "DECISION_VALID", "packet_consistency": "PACKET_VALID", "case_bytes": 65536, "nodes": 21, "relationships": 45},
+  "bundle_specific_check": {
+    "status": "passed_with_installation_limit",
+    "zip_crc_and_pristine_manifest": "passed",
+    "bundled_app_schema_fixture_parity_with_tested_runtime": "passed",
+    "relocated_source_tests": {"passed": 83, "failed": 0},
+    "relocated_source_demo": "DEMO_COMPLETED",
+    "included_sample": "DECISION_VALID",
+    "included_packet": "PACKET_VALID",
+    "method": "Relocated bundle source with existing isolated locked dependencies; child inspectors used the byte-identical installed application.",
+    "new_installation_rerun": "deferred by disk guard below 100 GiB",
+    "new_environment_created": false,
+    "tested_seal_payload_files": 47,
+    "final_seal_payload_files": 48,
+    "post_test_changes": "Recorded validation log and documentation only; application, tests, fixtures and sample bytes unchanged. Final inventory verified separately."
+  },
+  "live_model_agent": false,
+  "video_renderer": false,
+  "real_editor_trial": false,
+  "video_recorded_or_uploaded": false,
+  "public_repository_verified": false,
+  "entry_submitted": false,
+  "limits": ["Reviewer-authored constraints, not factual truth or audiovisual continuity", "No cross-platform, packet-capture, OS-sandbox or eligibility certification"]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "schema_version": "context-cut.request/v1",
+    "snapshot_digest": "sha256:6272f895342115a6301f771c1b92deed87fdd76f2d7a37d31b54f9026b81b141",
+    "original_span_ids": [
+      "s02",
+      "s05",
+      "s06"
+    ],
+    "focal_occurrence_id": "battery_claim",
+    "budget_ms": 35000
+  },
+  {
+    "schema_version": "context-cut.request/v1",
+    "snapshot_digest": "sha256:6272f895342115a6301f771c1b92deed87fdd76f2d7a37d31b54f9026b81b141",
+    "original_span_ids": [
+      "s02",
+      "s05",
+      "s06"
+    ],
+    "focal_occurrence_id": "battery_claim",
+    "budget_ms": 25000
+  },
+  {
+    "schema_version": "context-cut.request/v1",
+    "snapshot_digest": "sha256:6272f895342115a6301f771c1b92deed87fdd76f2d7a37d31b54f9026b81b141",
+    "original_span_ids": [
+      "s02",
+      "s05",
+      "s06"
+    ],
+    "focal_occurrence_id": "battery_claim",
+    "budget_ms": 17000
+  }
+]

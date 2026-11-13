@@ -1,0 +1,179 @@
+[
+  {
+    "schema_version": "context-cut.plan/v1",
+    "planner_version": "context-cut.planner/v1",
+    "request": {
+      "schema_version": "context-cut.request/v1",
+      "snapshot_digest": "sha256:6272f895342115a6301f771c1b92deed87fdd76f2d7a37d31b54f9026b81b141",
+      "original_span_ids": [
+        "s02",
+        "s05",
+        "s06"
+      ],
+      "focal_occurrence_id": "battery_claim",
+      "budget_ms": 35000
+    },
+    "request_digest": "sha256:c57611dab42a2abf49d1ac95e09514b3bfea4ab5974a5a59405f06651d420919",
+    "source_id": "power_bank_demo",
+    "selected_span_ids": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06"
+    ],
+    "spans": [
+      {
+        "span_id": "s01",
+        "source_in_ms": 0,
+        "source_out_ms": 4000,
+        "text": "Acme's published laboratory report makes this claim."
+      },
+      {
+        "span_id": "s02",
+        "source_in_ms": 4000,
+        "source_out_ms": 10000,
+        "text": "Up to twice the battery life, compared with the previous model."
+      },
+      {
+        "span_id": "s03",
+        "source_in_ms": 10000,
+        "source_out_ms": 15000,
+        "text": "That comparison used low-power playback, not mixed daily use."
+      },
+      {
+        "span_id": "s04",
+        "source_in_ms": 15000,
+        "source_out_ms": 19000,
+        "text": "We have not independently repeated that test."
+      },
+      {
+        "span_id": "s05",
+        "source_in_ms": 19000,
+        "source_out_ms": 26000,
+        "text": "It also has two USB-C ports and a small status display."
+      },
+      {
+        "span_id": "s06",
+        "source_in_ms": 26000,
+        "source_out_ms": 30000,
+        "text": "A separate cable test has not been repeated independently."
+      }
+    ],
+    "assembled_text": "Acme's published laboratory report makes this claim.\nUp to twice the battery life, compared with the previous model.\nThat comparison used low-power playback, not mixed daily use.\nWe have not independently repeated that test.\nIt also has two USB-C ports and a small status display.\nA separate cable test has not been repeated independently.",
+    "duration_ms": 30000,
+    "score": {
+      "changed_count": 3,
+      "added_count": 3,
+      "duration_ms": 30000,
+      "source_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "added_span_ids": [
+      "s01",
+      "s03",
+      "s04"
+    ],
+    "removed_span_ids": [],
+    "witnesses": [
+      {
+        "occurrence_id": "battery_claim",
+        "bundle_id": "battery_full",
+        "obligation_ids": [
+          "attribution",
+          "test_scope",
+          "verification_limit"
+        ]
+      }
+    ],
+    "plan_id": "sha256:68b2e2f87a8ce7e647ef8ad9e1f96faaa9017adc48f8d4e71078ff0175bd8c03"
+  },
+  {
+    "schema_version": "context-cut.plan/v1",
+    "planner_version": "context-cut.planner/v1",
+    "request": {
+      "schema_version": "context-cut.request/v1",
+      "snapshot_digest": "sha256:6272f895342115a6301f771c1b92deed87fdd76f2d7a37d31b54f9026b81b141",
+      "original_span_ids": [
+        "s02",
+        "s05",
+        "s06"
+      ],
+      "focal_occurrence_id": "battery_claim",
+      "budget_ms": 25000
+    },
+    "request_digest": "sha256:c359eac672ef90494c5f6c6fef6591e53332c3ec8ffbbc13c8e84cecf659d9f7",
+    "source_id": "power_bank_demo",
+    "selected_span_ids": [
+      "s02",
+      "s07",
+      "s08"
+    ],
+    "spans": [
+      {
+        "span_id": "s02",
+        "source_in_ms": 4000,
+        "source_out_ms": 10000,
+        "text": "Up to twice the battery life, compared with the previous model."
+      },
+      {
+        "span_id": "s07",
+        "source_in_ms": 30000,
+        "source_out_ms": 38000,
+        "text": "Acme's battery figure comes from low-power playback; we haven't repeated it. Its warranty lasts a year."
+      },
+      {
+        "span_id": "s08",
+        "source_in_ms": 38000,
+        "source_out_ms": 42000,
+        "text": "That warranty excludes wear and accidental damage."
+      }
+    ],
+    "assembled_text": "Up to twice the battery life, compared with the previous model.\nAcme's battery figure comes from low-power playback; we haven't repeated it. Its warranty lasts a year.\nThat warranty excludes wear and accidental damage.",
+    "duration_ms": 18000,
+    "score": {
+      "changed_count": 4,
+      "added_count": 2,
+      "duration_ms": 18000,
+      "source_indices": [
+        1,
+        6,
+        7
+      ]
+    },
+    "added_span_ids": [
+      "s07",
+      "s08"
+    ],
+    "removed_span_ids": [
+      "s05",
+      "s06"
+    ],
+    "witnesses": [
+      {
+        "occurrence_id": "battery_claim",
+        "bundle_id": "battery_compact",
+        "obligation_ids": [
+          "attribution",
+          "test_scope",
+          "verification_limit"
+        ]
+      },
+      {
+        "occurrence_id": "warranty_claim",
+        "bundle_id": "warranty_scope",
+        "obligation_ids": [
+          "exclusions"
+        ]
+      }
+    ],
+    "plan_id": "sha256:832828ca98d097f4ef60ce57a95432ba7e8ac5227b49194097a9f244684fdc5e"
+  }
+]

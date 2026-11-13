@@ -1,0 +1,86 @@
+{
+  "purpose": "Specification arithmetic and finite-combinatorics check only; no Relate application implementation or runtime test.",
+  "selectable_spans": 9,
+  "subsets_in_full_universe": 512,
+  "baseline": [
+    "s02",
+    "s05",
+    "s06"
+  ],
+  "all_context_satisfying_subsets": 28,
+  "minimum_permitted_duration_ms": 18000,
+  "cases": [
+    {
+      "budget_ms": 35000,
+      "status": "FEASIBLE",
+      "best": {
+        "selected": [
+          "s01",
+          "s02",
+          "s03",
+          "s04",
+          "s05",
+          "s06"
+        ],
+        "duration_ms": 30000,
+        "added": [
+          "s01",
+          "s03",
+          "s04"
+        ],
+        "removed": [],
+        "rank": [
+          3,
+          3,
+          30000,
+          [
+            "s01",
+            "s02",
+            "s03",
+            "s04",
+            "s05",
+            "s06"
+          ]
+        ]
+      },
+      "feasible_count": 22
+    },
+    {
+      "budget_ms": 25000,
+      "status": "FEASIBLE",
+      "best": {
+        "selected": [
+          "s02",
+          "s07",
+          "s08"
+        ],
+        "duration_ms": 18000,
+        "added": [
+          "s07",
+          "s08"
+        ],
+        "removed": [
+          "s05",
+          "s06"
+        ],
+        "rank": [
+          4,
+          2,
+          18000,
+          [
+            "s02",
+            "s07",
+            "s08"
+          ]
+        ]
+      },
+      "feasible_count": 7
+    },
+    {
+      "budget_ms": 17000,
+      "status": "INFEASIBLE",
+      "best": null,
+      "feasible_count": 0
+    }
+  ]
+}

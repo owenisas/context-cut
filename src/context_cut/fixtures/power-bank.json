@@ -1,0 +1,167 @@
+{
+  "schema_version": "context-cut.input/v1",
+  "case_id": "power_bank_case",
+  "source": {
+    "id": "power_bank_demo",
+    "title": "Synthetic power-bank excerpt",
+    "duration_ms": 46000
+  },
+  "review": {
+    "reviewer_id": "fixture_reviewer",
+    "revision": "annotation_v1",
+    "state": "complete"
+  },
+  "spans": [
+    {
+      "id": "s01",
+      "in_ms": 0,
+      "out_ms": 4000,
+      "text": "Acme's published laboratory report makes this claim.",
+      "review_state": "complete",
+      "occurrence_ids": []
+    },
+    {
+      "id": "s02",
+      "in_ms": 4000,
+      "out_ms": 10000,
+      "text": "Up to twice the battery life, compared with the previous model.",
+      "review_state": "complete",
+      "occurrence_ids": [
+        "battery_claim"
+      ]
+    },
+    {
+      "id": "s03",
+      "in_ms": 10000,
+      "out_ms": 15000,
+      "text": "That comparison used low-power playback, not mixed daily use.",
+      "review_state": "complete",
+      "occurrence_ids": []
+    },
+    {
+      "id": "s04",
+      "in_ms": 15000,
+      "out_ms": 19000,
+      "text": "We have not independently repeated that test.",
+      "review_state": "complete",
+      "occurrence_ids": []
+    },
+    {
+      "id": "s05",
+      "in_ms": 19000,
+      "out_ms": 26000,
+      "text": "It also has two USB-C ports and a small status display.",
+      "review_state": "complete",
+      "occurrence_ids": []
+    },
+    {
+      "id": "s06",
+      "in_ms": 26000,
+      "out_ms": 30000,
+      "text": "A separate cable test has not been repeated independently.",
+      "review_state": "complete",
+      "occurrence_ids": []
+    },
+    {
+      "id": "s07",
+      "in_ms": 30000,
+      "out_ms": 38000,
+      "text": "Acme's battery figure comes from low-power playback; we haven't repeated it. Its warranty lasts a year.",
+      "review_state": "complete",
+      "occurrence_ids": [
+        "warranty_claim"
+      ]
+    },
+    {
+      "id": "s08",
+      "in_ms": 38000,
+      "out_ms": 42000,
+      "text": "That warranty excludes wear and accidental damage.",
+      "review_state": "complete",
+      "occurrence_ids": []
+    },
+    {
+      "id": "s09",
+      "in_ms": 42000,
+      "out_ms": 46000,
+      "text": "The full methods remain in the longer recording.",
+      "review_state": "complete",
+      "occurrence_ids": []
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "battery_claim",
+      "span_id": "s02",
+      "summary": "The reported battery comparison needs its source and scope.",
+      "review_state": "complete",
+      "obligations": [
+        {
+          "id": "attribution",
+          "description": "Keep manufacturer attribution."
+        },
+        {
+          "id": "test_scope",
+          "description": "Keep the low-power-playback scope."
+        },
+        {
+          "id": "verification_limit",
+          "description": "Keep the independent-testing caveat."
+        }
+      ]
+    },
+    {
+      "id": "warranty_claim",
+      "span_id": "s07",
+      "summary": "The warranty duration needs its exclusions.",
+      "review_state": "complete",
+      "obligations": [
+        {
+          "id": "exclusions",
+          "description": "Keep the warranty exclusions."
+        }
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "id": "battery_full",
+      "occurrence_id": "battery_claim",
+      "covers": [
+        "attribution",
+        "test_scope",
+        "verification_limit"
+      ],
+      "span_ids": [
+        "s01",
+        "s02",
+        "s03",
+        "s04"
+      ]
+    },
+    {
+      "id": "battery_compact",
+      "occurrence_id": "battery_claim",
+      "covers": [
+        "attribution",
+        "test_scope",
+        "verification_limit"
+      ],
+      "span_ids": [
+        "s02",
+        "s07"
+      ]
+    },
+    {
+      "id": "warranty_scope",
+      "occurrence_id": "warranty_claim",
+      "covers": [
+        "exclusions"
+      ],
+      "span_ids": [
+        "s07",
+        "s08"
+      ]
+    }
+  ]
+}

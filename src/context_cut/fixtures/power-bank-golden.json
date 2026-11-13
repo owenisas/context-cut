@@ -1,0 +1,33 @@
+{
+  "scope": "Static specification identities and finite fixture arithmetic; not application execution.",
+  "canonicalization_version": "context-cut.canonical/v1",
+  "snapshot_digest": "sha256:6272f895342115a6301f771c1b92deed87fdd76f2d7a37d31b54f9026b81b141",
+  "snapshot_canonical_bytes": 2706,
+  "source_indices": "zero_based",
+  "cases": [
+    {
+      "budget_ms": 35000,
+      "request_digest": "sha256:c57611dab42a2abf49d1ac95e09514b3bfea4ab5974a5a59405f06651d420919",
+      "status": "FEASIBLE",
+      "minimum_context_valid_duration_ms": 18000,
+      "feasible_count": 22,
+      "best_plan_id": "sha256:68b2e2f87a8ce7e647ef8ad9e1f96faaa9017adc48f8d4e71078ff0175bd8c03"
+    },
+    {
+      "budget_ms": 25000,
+      "request_digest": "sha256:c359eac672ef90494c5f6c6fef6591e53332c3ec8ffbbc13c8e84cecf659d9f7",
+      "status": "FEASIBLE",
+      "minimum_context_valid_duration_ms": 18000,
+      "feasible_count": 7,
+      "best_plan_id": "sha256:832828ca98d097f4ef60ce57a95432ba7e8ac5227b49194097a9f244684fdc5e"
+    },
+    {
+      "budget_ms": 17000,
+      "request_digest": "sha256:948d8bb4dc1ad7c7cc203c38644ad090e6869374c0073e9eb626692e701d4ed8",
+      "status": "INFEASIBLE",
+      "minimum_context_valid_duration_ms": 18000,
+      "feasible_count": 0,
+      "best_plan_id": null
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Context Cut reviewed input v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "case_id", "source", "review", "spans", "occurrences", "bundles"],
+  "properties": {
+    "schema_version": {"const": "context-cut.input/v1"},
+    "case_id": {"$ref": "#/$defs/id"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "duration_ms"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"$ref": "#/$defs/description"},
+        "duration_ms": {"type": "integer", "minimum": 1, "maximum": 600000}
+      }
+    },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reviewer_id", "revision", "state"],
+      "properties": {
+        "reviewer_id": {"$ref": "#/$defs/id"},
+        "revision": {"$ref": "#/$defs/id"},
+        "state": {"$ref": "#/$defs/reviewState"}
+      }
+    },
+    "spans": {
+      "type": "array", "minItems": 1, "maxItems": 12,
+      "items": {"$ref": "#/$defs/span"}
+    },
+    "occurrences": {
+      "type": "array", "maxItems": 24,
+      "items": {"$ref": "#/$defs/occurrence"}
+    },
+    "bundles": {
+      "type": "array", "maxItems": 96,
+      "items": {"$ref": "#/$defs/bundle"}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$", "maxLength": 48, "not": {"pattern": "[^a-z0-9_]"}},
+    "description": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "reviewState": {"enum": ["complete", "pending"]},
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "in_ms", "out_ms", "text", "review_state", "occurrence_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "in_ms": {"type": "integer", "minimum": 0, "maximum": 600000},
+        "out_ms": {"type": "integer", "minimum": 1, "maximum": 600000},
+        "text": {"$ref": "#/$defs/description"},
+        "review_state": {"$ref": "#/$defs/reviewState"},
+        "occurrence_ids": {
+          "type": "array", "maxItems": 24, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        }
+      }
+    },
+    "occurrence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "span_id", "summary", "review_state", "obligations"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "span_id": {"$ref": "#/$defs/id"},
+        "summary": {"$ref": "#/$defs/description"},
+        "review_state": {"$ref": "#/$defs/reviewState"},
+        "obligations": {
+          "type": "array", "minItems": 1, "maxItems": 8,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "description"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "description": {"$ref": "#/$defs/description"}
+            }
+          }
+        }
+      }
+    },
+    "bundle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "occurrence_id", "covers", "span_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "occurrence_id": {"$ref": "#/$defs/id"},
+        "covers": {
+          "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        },
+        "span_ids": {
+          "type": "array", "minItems": 1, "maxItems": 12, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        }
+      }
+    }
+  }
+}

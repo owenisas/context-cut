@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "context-cut"
+version = "0.1.0"
+description = "Offline reviewer-constrained, timecoded cut planning with Relate"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["relate-db==1.0.0", "jsonschema==4.26.0"]
+
+[project.scripts]
+context-cut = "context_cut.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+context_cut = ["schemas/*.json", "fixtures/*.json"]

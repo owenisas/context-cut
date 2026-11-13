@@ -1,0 +1,4 @@
+cut_position,source_id,span_id,source_in_ms,source_out_ms,duration_ms
+0,power_bank_demo,s02,4000,10000,6000
+1,power_bank_demo,s07,30000,38000,8000
+2,power_bank_demo,s08,38000,42000,4000
