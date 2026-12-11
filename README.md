@@ -1,10 +1,10 @@
 # Context Cut
 
-Last updated: 2026-11-13
+Last updated: 2026-12-11
 
 A factual excerpt can fit a time limit while dropping the qualifications that make it fair. Context Cut checks a proposed cut against reviewer-authored context requirements and returns a timecoded repair, or explains why no permitted cut fits.
 
-This repository contains a working offline Python CLI, source and tests, locked dependencies, an inspectable Relate database, and draft submission materials. It is not a submitted Devpost entry. The sample and walkthrough are explicitly scripted and synthetic, not a live model-driven agent or rendered video.
+This repository is the source for the Context Cut entry in the Relate by Neo4j Hackathon: [Devpost project](https://devpost.com/software/context-cut) and [1:46 demo video](https://youtu.be/Jrfjg0bvvP8). It contains a working offline Python CLI, source and tests, locked dependencies and an inspectable Relate database. The sample and walkthrough are explicitly scripted and synthetic, not a live model-driven agent or rendered video.
 
 ## Use case
 
@@ -31,7 +31,7 @@ The source fixture and reference request/proposal hashes are included in `src/co
 
 ## Setup and first result
 
-Requires Python 3.12 or later and `uv`. Execution has been tested on Apple Silicon macOS with Python 3.15.2, not certified on every supported wheel platform. Initial setup normally downloads ordinary package dependencies; the bundle does not include a full dependency wheelhouse. Application operations afterward are offline.
+Requires Python 3.12 or later and `uv`. Execution has been tested on Apple Silicon macOS with Python 3.15.2 and Python 3.12.9, not certified on every supported wheel platform. Initial setup normally downloads ordinary package dependencies; the bundle does not include a full dependency wheelhouse. Application operations afterward are offline.
 
 From a fresh clone or extracted bundle root, first verify the pristine payload inventory:
 
@@ -91,7 +91,7 @@ mkdir -p .runtime/tmp
 TMPDIR="$PWD/.runtime/tmp" PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -I -m unittest discover -s tests -v
 ```
 
-The implementation has 83 acceptance/regression tests, including a separately implemented finite-search oracle, seeded mutation checks, graph corruption, transaction recovery, decision binding, portable inspection, packet tampering and restricted tool aliases. [Validation notes](validation/RESULTS.md) distinguish the original development/wheel tests from this bundle's relocated-source checks with an existing locked environment, not a fresh install.
+The implementation has 83 acceptance/regression tests, including a separately implemented finite-search oracle, seeded mutation checks, graph corruption, transaction recovery, decision binding, portable inspection, packet tampering and restricted tool aliases. [Validation notes](validation/RESULTS.md) distinguish the original development/wheel tests from this bundle's relocated-source checks with an existing locked environment. On 2026-12-11, a fresh clone with a new `uv sync --locked` installation passed the bundle verifier, `inspect`, `verify-packet`, the full demo and all 83 tests on Apple Silicon macOS with Python 3.12.9.
 
 The standard-library bundle verifier shown before setup checks the pristine payload inventory and digests without installing the app. It ignores only root `.git` metadata, including a worktree-style `.git` file. Run it on a fresh clone or extraction before installation or browsing inside the folder in Finder: macOS may add `.DS_Store`, which this exact-inventory check reports as an extra file. Installing or running the project also creates local `.venv`, cache and demo files. Verify a new pristine clone or extraction if you need to check the source bundle again. The manifest's `prepared-local-not-submitted` stage identifies the prepared source payload; it is not a Devpost status check or evidence of submission.
 
@@ -118,11 +118,11 @@ Full contracts and implemented module boundaries are in [SPEC.md](SPEC.md). The 
 
 ## Submission materials and disclosure
 
-- [Draft project story and metadata](submission/PROJECT.md)
+- Submitted entry: [devpost.com/software/context-cut](https://devpost.com/software/context-cut)
+- Demo video (1:46): [youtu.be/Jrfjg0bvvP8](https://youtu.be/Jrfjg0bvvP8)
 - [AI assistance and third-party disclosure](submission/AI-AND-DEPENDENCIES.md)
-- [90–120 second recording plan](submission/DEMO-PLAN.md), not a recorded or uploaded video
-- [Submission readiness checklist](submission/CHECKLIST.md)
+- Preparation records from 2026-11-13, kept for provenance: [project story draft](submission/PROJECT.md), [demo plan](submission/DEMO-PLAN.md), [readiness checklist](submission/CHECKLIST.md). The Devpost page holds the current story.
 
-Source repository: [owenisas/context-cut](https://github.com/owenisas/context-cut). A Devpost draft has its title and tagline saved; it is not submitted. No demo-video URL or gallery thumbnail is supplied. The actual form requires a YouTube/Vimeo video URL, and remaining entry materials and attestations are recorded in the checklist.
+Source repository: [owenisas/context-cut](https://github.com/owenisas/context-cut).
 
-Source and owned synthetic fixtures are under the [MIT license](LICENSE). Third-party dependencies retain their own licenses. Repository publication does not include a Devpost submission, new terms acceptance or video upload.
+Source and owned synthetic fixtures are under the [MIT license](LICENSE). Third-party dependencies retain their own licenses.
